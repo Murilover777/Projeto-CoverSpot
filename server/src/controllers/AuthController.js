@@ -6,13 +6,13 @@ import nodemailer from 'nodemailer';
 import crypto from 'crypto';
 import { Op } from 'sequelize';
 
-const JWT_SECRET = "sua_chave_secreta_aqui"; 
+import { JWT_SECRET } from '../config/token.js';
 
 const transporter = nodemailer.createTransport({
   service: 'gmail',
   auth: {
-    user: '',
-    pass: ''
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS
   }
 });
 
@@ -67,37 +67,37 @@ const AuthController = {
   },
 
   async requestPasswordReset(req, res) {
+    if (!process.env.SMTP_USER || !process.env.SMTP_PASS || !process.env.APP_URL) {
+      return res.status(503).json({ error: 'Recuperação por e-mail indisponível' });
+    }
     try {
-      console.log('Received password reset request:', req.body);
-      
+
+
       const { email } = req.body;
-      
+
       if (!email) {
-        console.log('No email provided in request');
+
         return res.status(400).json({ error: 'Email é obrigatório' });
       }
 
-      console.log('Searching for user with email:', email);
-      
+
+
       const estabelecimento = await Estabelecimento.findOne({ where: { email } });
       const bandaCover = await BandCover.findOne({ where: { email } });
-      
-      console.log('Search results:', {
-        estabelecimentoFound: !!estabelecimento,
-        bandaCoverFound: !!bandaCover
-      });
+
+
 
       const user = estabelecimento || bandaCover;
-      
+
       if (!user) {
-        console.log('No user found with email:', email);
+
         return res.status(404).json({ error: 'Email não encontrado no sistema' });
       }
 
       const resetToken = crypto.randomBytes(32).toString('hex');
       const resetTokenExpiry = new Date(Date.now() + 3600000); 
-      
-      console.log('Generated reset token:', resetToken);
+
+
 
       try {
         if (estabelecimento) {
@@ -116,11 +116,11 @@ const AuthController = {
         return res.status(500).json({ error: 'Erro ao gerar token de redefinição' });
       }
 
-      const resetLink = `http://localhost:5173/autenticacao/login?token=${resetToken}`;
+      const resetLink = `${process.env.APP_URL}/autenticacao/login?token=${resetToken}`;
 
       try {
         await transporter.sendMail({
-          from: 'docaminhaochicao62@gmail.com',
+          from: process.env.SMTP_USER,
           to: email,
           subject: 'Redefinição de Senha - CoverSpot',
           html: `
@@ -132,8 +132,8 @@ const AuthController = {
             <p>Se você não solicitou esta redefinição, ignore este email.</p>
           `
         });
-        
-        console.log('Reset email sent successfully');
+
+
         res.json({ message: 'Email de redefinição enviado com sucesso' });
       } catch (emailError) {
         console.error('Error sending reset email:', emailError);
@@ -190,7 +190,7 @@ const AuthController = {
             resetTokenExpiry: null
           });
         }
-        
+
         res.json({ message: 'Senha atualizada com sucesso' });
       } catch (updateError) {
         console.error('Error updating password:', updateError);

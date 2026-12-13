@@ -26,7 +26,7 @@ const ListaBandasPage = () => {
   useEffect(() => {
     const fetchBands = async () => {
       try {
-        const response = await axios.get('http://localhost:3000/api/bandas-cover');
+        const response = await axios.get('/api/bandas-cover');
         setBands(response.data);
         setLoading(false);
       } catch (error) {

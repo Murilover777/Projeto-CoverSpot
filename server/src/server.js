@@ -9,7 +9,7 @@ import eventRoutes from "./routes/eventRoutes.js"
 
 const app = express();
 
-app.use(cors());
+if (!process.env.VERCEL) app.use(cors());
 app.use(express.json());
 
 app.use('/api', estabelecimentoRoutes);
@@ -18,7 +18,9 @@ app.use('/api/auth', authRoutes);
 app.use('/api', propostaRoutes);  
 app.use('/api', eventRoutes);
 
-sequelize.sync({ force: true })
+export const ready = sequelize.sync();
+
+if (!process.env.VERCEL) ready
   .then(() => {
     console.log('Banco de dados sincronizado');
     const PORT = process.env.PORT || 3000;

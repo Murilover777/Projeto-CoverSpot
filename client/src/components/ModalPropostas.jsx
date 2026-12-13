@@ -24,7 +24,7 @@ const ModalProposta = ({ bandaId, onClose }) => {
     e.preventDefault();
     
     try {
-      const response = await fetch('http://localhost:3000/api/propostas', {
+      const response = await fetch('/api/propostas', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

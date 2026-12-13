@@ -2,3 +2,10 @@ client/node_modules
 server/node_modules
 server/anotacoes.txt
 server/src/cover_spot.db
+.vercel/
+.env*
+node_modules/
+client/dist/
+*.db
+server/src/server.local.js
+.vercel

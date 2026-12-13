@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "workspaces": ["server", "client"],
+  "scripts": { "build": "npm run build -w client" }
+}

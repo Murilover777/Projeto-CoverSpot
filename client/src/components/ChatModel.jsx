@@ -19,7 +19,7 @@ const ChatModal = ({
     // Ensure connection only when modal is open and chatId exists
     if (!isOpen || !chatId) return;
 
-    const newSocket = io('http://localhost:3000');
+    const newSocket = io(window.location.origin);
     setSocket(newSocket);
 
     // Logging for debugging

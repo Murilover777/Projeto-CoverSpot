@@ -33,7 +33,7 @@ export default function CadastroEstabelecimentoPage() {
     setLoading(true);
     try {
       const response = await fetch(
-        "http://localhost:3000/api/estabelecimentos",
+        "/api/estabelecimentos",
         {
           method: "POST",
           headers: {

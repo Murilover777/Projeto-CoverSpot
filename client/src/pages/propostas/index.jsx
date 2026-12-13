@@ -19,7 +19,7 @@ function PropostasPage() {
   useEffect(() => {
     async function fetchPropostas() {
       try {
-        const response = await fetch('http://localhost:3000/api/banda/propostas', {
+        const response = await fetch('/api/banda/propostas', {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${localStorage.getItem('token')}`
@@ -42,7 +42,7 @@ function PropostasPage() {
 
   async function atualizarStatusProposta(id, status) {
     try {
-      const response = await fetch(`http://localhost:3000/api/propostas/${id}/status`, {
+      const response = await fetch(`/api/propostas/${id}/status`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -197,7 +197,7 @@ export default PropostasPage;
 //   useEffect(() => {
 //     async function fetchPropostas() {
 //       try {
-//         const response = await fetch('http://localhost:3000/api/banda/propostas', {
+//         const response = await fetch('/api/banda/propostas', {
 //           method: 'GET',
 //           headers: {
 //             'Authorization': `Bearer ${localStorage.getItem('token')}` // Adapte conforme o token de autenticação
@@ -220,7 +220,7 @@ export default PropostasPage;
 
 //   async function atualizarStatusProposta(id, status) {
 //     try {
-//       const response = await fetch(`http://localhost:3000/api/propostas/${id}/status`, {
+//       const response = await fetch(`/api/propostas/${id}/status`, {
 //         method: 'PUT',
 //         headers: {
 //           'Content-Type': 'application/json',

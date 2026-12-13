@@ -35,7 +35,7 @@ export default function PerfilEstabelecimentoPage() {
         }
 
         const response = await axios.get(
-          "http://localhost:3000/api/estabelecimento/perfil",
+          "/api/estabelecimento/perfil",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -76,7 +76,7 @@ export default function PerfilEstabelecimentoPage() {
     e.preventDefault();
     try {
       const token = localStorage.getItem('token');
-      const response = await axios.put('http://localhost:3000/api/estabelecimento/update', formData, {
+      const response = await axios.put('/api/estabelecimento/update', formData, {
         headers: { 
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json'
@@ -94,7 +94,7 @@ export default function PerfilEstabelecimentoPage() {
   const handleDelete = async () => {
     try {
       const token = localStorage.getItem("token");
-      await axios.delete("http://localhost:3000/api/estabelecimento/delete", {
+      await axios.delete("/api/estabelecimento/delete", {
         headers: { Authorization: `Bearer ${token}` },
       });
       localStorage.removeItem("token");

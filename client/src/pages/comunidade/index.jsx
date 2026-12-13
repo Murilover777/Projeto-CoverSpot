@@ -15,7 +15,7 @@ export default function ComunidadePage() {
     async function fetchEventos() {
       try {
         const response = await fetch(
-          "http://localhost:3000/api/eventos-confirmados",
+          "/api/eventos-confirmados",
           {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("token")}`,

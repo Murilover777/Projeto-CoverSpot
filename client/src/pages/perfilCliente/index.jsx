@@ -32,7 +32,7 @@ export default function PerfilClientePage() {
           return;
         }
         
-        const response = await axios.get('http://localhost:3000/api/banda/perfil', {
+        const response = await axios.get('/api/banda/perfil', {
           headers: { 
             Authorization: `Bearer ${token}`,
             'Content-Type': 'application/json'
@@ -68,7 +68,7 @@ export default function PerfilClientePage() {
     e.preventDefault();
     try {
       const token = localStorage.getItem('token');
-      const response = await axios.put('http://localhost:3000/api/banda/update', formData, {
+      const response = await axios.put('/api/banda/update', formData, {
         headers: { 
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json'
@@ -91,7 +91,7 @@ export default function PerfilClientePage() {
   const handleDelete = async () => {
     try {
       const token = localStorage.getItem('token');
-      await axios.delete('http://localhost:3000/api/banda/delete', {
+      await axios.delete('/api/banda/delete', {
         headers: { 
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json'

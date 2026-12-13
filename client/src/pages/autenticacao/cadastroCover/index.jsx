@@ -65,7 +65,7 @@ export default function CadastroCoverPage() {
 
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:3000/api/bandas-cover", {
+      const response = await fetch("/api/bandas-cover", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

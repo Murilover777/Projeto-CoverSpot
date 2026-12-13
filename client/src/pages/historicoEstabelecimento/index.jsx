@@ -10,7 +10,7 @@ const HistoricoPropostasPage = () => {
   useEffect(() => {
     async function fetchPropostas() {
       try {
-        const response = await fetch('http://localhost:3000/api/estabelecimento/propostas', {
+        const response = await fetch('/api/estabelecimento/propostas', {
           method: 'GET',
           headers: {
             'Authorization': `Bearer ${localStorage.getItem('token')}`,
